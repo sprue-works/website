@@ -1,6 +1,6 @@
 # sprue.works website
 
-Source for https://sprue.works: a single static page, plain HTML and CSS, no
+Source for https://sprue.works: static pages, plain HTML and CSS, no
 build step. The site lives in `public/`, which also serves the hosted brand
 theme (`public/brand/`, documented in `brand/README.md`).
 
@@ -18,12 +18,14 @@ npx wrangler dev
 
 ## Deploy
 
-The site is a **Cloudflare Worker with static assets** (assets only, no
-script), configured in `wrangler.jsonc` and deployed by **Workers Builds** from
-this GitHub repo.
+The site is a **Cloudflare Worker with static assets**, configured in
+`wrangler.jsonc` and deployed by **Workers Builds** from this GitHub repo.
 
 - **Production:** every push to `main` runs `npx wrangler deploy` and serves
-  https://sprue.works.
+  https://sprue.works and https://bot.sprue.works. For requests to `/`,
+  `worker.js` serves the bot page on the bot hostname and the original
+  homepage everywhere else. Other paths go straight to static assets.
+  Visit `/bot/` locally or on a branch preview to see the bot page.
 - **Previews:** every other branch runs `npx wrangler versions upload`, which
   publishes a preview version aliased by branch name at
   `https://<alias>-website.igneus-fdc.workers.dev`, where
@@ -50,7 +52,7 @@ this GitHub repo.
    default. Create and deploy.
 3. In the Worker: Settings → Build → enable **non-production branch builds**
    and **pull request comments**. Settings → Domains & Routes should already
-   show `sprue.works`, `www.sprue.works`, the `workers.dev` route, and preview
+   show `sprue.works`, `bot.sprue.works`, `www.sprue.works`, the `workers.dev` route, and preview
    URLs enabled, all from `wrangler.jsonc`.
 
 You can also deploy from a laptop with `npx wrangler login && npx wrangler
