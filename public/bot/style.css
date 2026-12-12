@@ -22,20 +22,7 @@ svg {
 
 @media (prefers-color-scheme: dark) {
   svg { color: var(--sw-eerie-black); }
-  svg > path:not([fill]):not([stroke]) { stroke: var(--sw-muted-teal); }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .eyes {
-    transform-origin: center;
-    transform-box: fill-box;
-    animation: blink 5s infinite;
-  }
-}
-
-@keyframes blink {
-  0%, 46%, 50%, 100% { transform: scaleY(1); }
-  48% { transform: scaleY(0.15); }
+  .desk, .stem { stroke: var(--sw-muted-teal); }
 }
 
 h1 {
@@ -47,7 +34,7 @@ h1 span { color: var(--sw-accent); }
 
 p {
   margin: var(--sw-space-3) 0 var(--sw-space-5);
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 a {
