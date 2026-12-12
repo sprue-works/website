@@ -1,0 +1,47 @@
+/* Load after theme.css. Set font-size on the outer span to size the square.
+   <span class="sw-bot-avatar" role="img" aria-label="Bot"><span>s</span></span> */
+.sw-bot-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+  direction: ltr;
+  unicode-bidi: isolate;
+  background: var(--sw-floral-white);
+  color: var(--sw-coffee-bean);
+}
+
+/* Draw the brackets so their proportions stay fixed across font fallbacks. */
+.sw-bot-avatar::before,
+.sw-bot-avatar::after {
+  content: "";
+  box-sizing: border-box;
+  width: .105em;
+  height: .45em;
+  border: .035em solid var(--sw-rust-brown);
+}
+
+.sw-bot-avatar::before { border-right: 0; }
+.sw-bot-avatar::after { border-left: 0; }
+
+.sw-bot-avatar > span {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  width: .8em;
+  font: var(--sw-weight-sprue) .45em / 1 var(--sw-font-sprue);
+  /* Optically centre the lowercase s and dot between the brackets. */
+  transform: translate(-.03em, -.11em);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.sw-bot-avatar > span::after {
+  content: "";
+  width: .09em;
+  height: .09em;
+  margin-left: .07em;
+  border-radius: 50%;
+  background: var(--sw-pine-teal);
+}

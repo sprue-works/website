@@ -20,6 +20,8 @@ svg {
   color: var(--sw-coffee-bean);
 }
 
+.lid .sw-bot-avatar { font-size: 108px; }
+
 @media (prefers-color-scheme: dark) {
   svg { color: var(--sw-eerie-black); }
   .desk, .stem { stroke: var(--sw-muted-teal); }
