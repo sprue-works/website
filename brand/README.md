@@ -1,13 +1,12 @@
 # sprue.works brand assets
 
-Two hosted stylesheets, so any sprue.works property can use the brand with no
-tooling:
+Any sprue.works property can use the hosted stylesheets without a build step.
 
-    https://sprue.works/brand/v1/theme.css     colours and typefaces as tokens
-    https://sprue.works/brand/v1/wordmark.css  the wordmark built from them
+    https://sprue.works/brand/v1/theme.css       colours and typefaces as tokens
+    https://sprue.works/brand/v1/wordmark.css    the wordmark built from them
+    https://sprue.works/brand/v1/bot-avatar.css  the bot’s square avatar
 
-The sources are `public/brand/v1/theme.css` and `public/brand/v1/wordmark.css`
-in this repo (the site has no build step, so the served files are the sources).
+The served files are the sources in `public/brand/v1/`.
 Other brand assets will sit next to them under `/brand/v1/`, e.g. the logo at
 `/brand/v1/logo.svg` once #1 lands.
 
@@ -140,11 +139,22 @@ from the surrounding bidi run, so it keeps its own order and, more usefully,
 stops neutral text next to it — punctuation, a parenthetical, a year — from
 being pulled to the wrong side of it.
 
+## Bot avatar
+
+Load the avatar stylesheet after the theme. Set the outer span’s `font-size`
+to the desired side length. The mark keeps its light background in both
+colour schemes to match the GitHub profile picture.
+
+```html
+<link rel="stylesheet" href="https://sprue.works/brand/v1/bot-avatar.css" />
+<span class="sw-bot-avatar" role="img" aria-label="Bot"><span>s</span></span>
+```
+
 ## Versioning and caching
 
 Everything under `/brand/v1/` is cached with `Cache-Control: public,
 max-age=31536000, immutable` (see the `/brand/*` rule in `public/_headers`).
-The rule, for both files:
+The same rule applies to all three stylesheets.
 
 - **Additive** changes (a new token or class, an adjusted value) stay in v1.
   Because of the immutable cache, repeat visitors of a consumer pick them up
@@ -153,7 +163,7 @@ The rule, for both files:
 - **Breaking** changes (renaming or removing a token or a class) ship as
   `/brand/v2/`; v1 keeps serving unchanged.
 
-The home page at https://sprue.works is the first consumer of both:
+The home page at https://sprue.works is the first consumer of the theme and wordmark:
 `public/style.css` reads every colour and typeface from the theme's variables
 and is left with nothing but the page's own display sizing of the mark, and
 `public/index.html` carries the same `sw-wordmark` classes any other property
