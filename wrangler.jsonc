@@ -3,10 +3,11 @@
   "name": "website",
   "compatibility_date": "2026-09-02",
 
-  // Assets-only Worker: no script, everything under public/ is served as-is.
-  // The www -> apex redirect is a zone Redirect Rule (see README), because
-  // Workers static-asset _redirects files only accept relative source paths.
+  // Only the homepage varies by host. Serve all other assets directly.
+  "main": "worker.js",
   "assets": {
+    "binding": "ASSETS",
+    "run_worker_first": ["/"],
     "directory": "./public",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "none"
@@ -15,6 +16,7 @@
   // Custom domains. Deploying creates the DNS records and certificates.
   "routes": [
     { "pattern": "sprue.works", "custom_domain": true },
+    { "pattern": "bot.sprue.works", "custom_domain": true },
     { "pattern": "www.sprue.works", "custom_domain": true }
   ],
 
