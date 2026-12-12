@@ -16,7 +16,7 @@ main {
 }
 
 svg {
-  width: min(100%, 19rem);
+  width: 100%;
   color: var(--sw-coffee-bean);
 }
 
@@ -46,4 +46,41 @@ a:hover, a:focus-visible { text-decoration-thickness: 2px; }
 
 .profile {
   font: var(--sw-weight-works) var(--sw-text-md) / var(--sw-leading-normal) var(--sw-font-mono);
+}
+
+button {
+  display: block;
+  width: min(100%, 19rem);
+  margin: auto;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--sw-color-dot);
+  font: var(--sw-text-sm) / var(--sw-leading-normal) var(--sw-font-mono);
+  cursor: pointer;
+}
+
+button:disabled { cursor: default; }
+button:disabled .cue { display: none; }
+button:hover .cue, button:focus-visible .cue { text-decoration: underline; }
+
+.runner {
+  opacity: 0;
+  font: bold 12px var(--sw-font-mono);
+}
+
+.apart .desk { opacity: 0; }
+.apart .runner { opacity: 1; }
+
+/* Move the same five pieces from the desk to their gates on the sprue. */
+.apart .lid { transform: translate(-46px, 1px) scale(.79); }
+.apart .base { transform: translate(-25px, 47px) scale(.68); }
+.apart .sprout { transform: translate(215px, -66px); }
+.apart .rim { transform: translate(215px, -36px); }
+.apart .pot { transform: translate(215px, -4px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .part { transition: transform 320ms ease-in-out; }
+  .desk, .runner { transition: opacity 100ms; }
+  .apart .runner, button:not(.apart) .desk { transition-delay: 280ms; }
 }

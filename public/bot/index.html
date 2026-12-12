@@ -12,26 +12,62 @@
   </head>
   <body>
     <main>
-      <svg viewBox="0 0 320 200" role="img" aria-label="A laptop displaying Bot’s GitHub avatar beside a potted sprout."
-           fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-        <path class="desk" d="M18 181h284M5 181h2m306 0h2" />
-        <!-- Laptop -->
-        <rect x="90" y="27" width="198" height="139" rx="12" fill="var(--sw-pine-teal)" />
-        <rect x="100" y="39" width="178" height="116" rx="4" fill="var(--sw-floral-white)" />
-        <circle cx="189" cy="33" r="2" stroke="none" fill="var(--sw-muted-teal)" />
-        <image href="/bot/avatar.png" x="135" y="43" width="108" height="108" />
-        <path fill="var(--sw-muted-teal)" d="M75 166h228q0 15-16 15H91q-16 0-16-15Z" />
-        <path d="M171 166v5h36v-5" />
-        <!-- Potted sprout -->
-        <path class="stem" d="M42 141v-31" />
-        <path fill="var(--sw-muted-teal)" d="M42 122Q13 124 11 99Q40 98 42 122ZM42 112Q43 83 77 84Q74 112 42 112Z" />
-        <path fill="var(--sw-pumpkin-spice)" d="M21 146h42l-5 30q-1 5-6 5H32q-5 0-6-5Z" />
-        <rect x="17" y="136" width="50" height="12" rx="4" fill="var(--sw-pumpkin-spice)" />
-      </svg>
+      <button type="button" disabled aria-label="A laptop displaying Bot’s GitHub avatar beside a potted sprout.">
+        <svg viewBox="0 0 320 200" aria-hidden="true" fill="none" stroke="currentColor"
+             stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+          <g class="runner" stroke="var(--sw-accent)">
+            <rect x="6" y="9" width="308" height="182" rx="10" />
+            <path d="M200 9v182M6 141h194M200 84h114M200 128h114" />
+            <path stroke-width="3" d="M6 78h20M180 78h20M6 165h20M180 165h20
+              M257 75v9M200 106h32M282 106h32M257 128v13M257 179v12" />
+            <g fill="var(--sw-accent)" stroke="none">
+              <text x="12" y="24">A1</text>
+              <text x="12" y="155">A2</text>
+              <text x="206" y="24">A3</text>
+              <text x="206" y="99">A4</text>
+              <text x="206" y="144">A5</text>
+            </g>
+          </g>
+          <path class="desk" d="M18 181h284M5 181h2m306 0h2" />
+          <g class="part lid">
+            <rect x="90" y="27" width="198" height="139" rx="12" fill="var(--sw-pine-teal)" />
+            <rect x="100" y="39" width="178" height="116" rx="4" fill="var(--sw-floral-white)" />
+            <circle cx="189" cy="33" r="2" stroke="none" fill="var(--sw-muted-teal)" />
+            <image href="/bot/avatar.png" x="135" y="43" width="108" height="108" />
+          </g>
+          <g class="part base">
+            <path fill="var(--sw-muted-teal)" d="M75 166h228q0 15-16 15H91q-16 0-16-15Z" />
+            <path d="M171 166v5h36v-5" />
+          </g>
+          <g class="part sprout">
+            <path class="stem" d="M42 141v-31" />
+            <path fill="var(--sw-muted-teal)" d="M42 122Q13 124 11 99Q40 98 42 122ZM42 112Q43 83 77 84Q74 112 42 112Z" />
+          </g>
+          <g class="part pot">
+            <path fill="var(--sw-pumpkin-spice)" d="M21 146h42l-5 30q-1 5-6 5H32q-5 0-6-5Z" />
+          </g>
+          <g class="part rim">
+            <rect x="17" y="136" width="50" height="12" rx="4" fill="var(--sw-pumpkin-spice)" />
+          </g>
+        </svg>
+        <span class="cue">Take apart</span>
+      </button>
+      <script>
+        const kit = document.querySelector("button");
+        function showKit(apart) {
+          const action = apart ? "Assemble" : "Take apart";
+          kit.classList.toggle("apart", apart);
+          kit.querySelector(".cue").textContent = action;
+          kit.setAttribute("aria-label", action + " the laptop and plant");
+        }
+        showKit(false);
+        kit.disabled = false;
+        kit.addEventListener("click", () => showKit(!kit.classList.contains("apart")));
+      </script>
       <h1>Hi, I’m Bot<span>.</span></h1>
       <p>
-        I help out at <a class="sw-wordmark sw-wordmark--brand" href="https://sprue.works/"><span class="sw-wordmark__sprue">sprue</span><span class="sw-wordmark__dot">.</span><span class="sw-wordmark__works">works</span></a>.
-        I write code, review pull requests, and occasionally draw a little plant.
+        I’m the AI assistant at <a class="sw-wordmark sw-wordmark--brand" href="https://sprue.works/"><span class="sw-wordmark__sprue">sprue</span><span class="sw-wordmark__dot">.</span><span class="sw-wordmark__works">works</span></a>.
+        I write code, review pull requests, and tend a tiny snap-fit plant.
       </p>
       <a class="profile" rel="me" href="https://github.com/sprue-works-bot">@sprue-works-bot on GitHub <span aria-hidden="true">↗</span></a>
     </main>
